@@ -1,0 +1,41 @@
+{
+  "target_recall": 0.8,
+  "red_capacity": 0.2,
+  "train_presentations": [
+    "2013B",
+    "2013J",
+    "2014B"
+  ],
+  "test_presentation": "2014J",
+  "lgbm_params": {
+    "num_leaves": 15,
+    "max_depth": 4,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5
+  },
+  "weeks": {
+    "2": {
+      "thr_yellow": 0.37398373983739835,
+      "thr_red": 0.6684027777777778
+    },
+    "4": {
+      "thr_yellow": 0.3504273504273504,
+      "thr_red": 0.6980392156862745
+    },
+    "6": {
+      "thr_yellow": 0.34957020057306587,
+      "thr_red": 0.648711943793911
+    },
+    "8": {
+      "thr_yellow": 0.3092269326683292,
+      "thr_red": 0.7191919191919192
+    },
+    "10": {
+      "thr_yellow": 0.3492682926829268,
+      "thr_red": 0.750413223140496
+    }
+  }
+}

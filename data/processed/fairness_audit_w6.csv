@@ -1,0 +1,18 @@
+Thuoc_tinh,Phan_nhom,So_SV,Ty_le_truot_thuc_te,Ty_le_gan_co (Đỏ+Vàng),Recall_TPR (Bắt trúng),FPR (Báo động giả),Precision (Đỏ+Vàng)
+Khuyết tật (disability),N,8210,0.385,0.524,0.77,0.369,0.566
+Khuyết tật (disability),Y,835,0.516,0.651,0.826,0.465,0.654
+Giới tính (gender),F,3828,0.377,0.55,0.743,0.432,0.51
+Giới tính (gender),M,5217,0.411,0.525,0.8,0.333,0.626
+Mức thiếu thốn khu vực (imd_band),0-10%,803,0.482,0.672,0.85,0.507,0.609
+Mức thiếu thốn khu vực (imd_band),10-20,893,0.465,0.628,0.824,0.458,0.61
+Mức thiếu thốn khu vực (imd_band),20-30%,962,0.453,0.576,0.8,0.39,0.63
+Mức thiếu thốn khu vực (imd_band),30-40%,959,0.403,0.556,0.78,0.405,0.565
+Mức thiếu thốn khu vực (imd_band),40-50%,902,0.395,0.553,0.761,0.418,0.543
+Mức thiếu thốn khu vực (imd_band),50-60%,902,0.391,0.548,0.796,0.388,0.569
+Mức thiếu thốn khu vực (imd_band),60-70%,875,0.368,0.486,0.727,0.345,0.551
+Mức thiếu thốn khu vực (imd_band),70-80%,859,0.38,0.509,0.779,0.343,0.581
+Mức thiếu thốn khu vực (imd_band),80-90%,794,0.341,0.501,0.742,0.377,0.505
+Mức thiếu thốn khu vực (imd_band),90-100%,732,0.318,0.419,0.734,0.273,0.557
+Mức thiếu thốn khu vực (imd_band),?,364,0.283,0.261,0.534,0.153,0.579
+Nhóm tuổi (age_band),0-35,6194,0.411,0.575,0.808,0.412,0.578
+Nhóm tuổi (age_band),35-55,2766,0.366,0.453,0.701,0.311,0.565
