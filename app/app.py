@@ -206,7 +206,10 @@ with tab1:
         'Module': view['code_module'].astype(str).values,
         'Đèn': [f'{EMOJI[x]} {x}' for x in view['light']],
         'Xác suất rủi ro': view['prob_risk'].round(3).values,
-        'Top rủi ro (%)': view['risk_rank_pct'].round(1).values,
+        'Top rủi ro (%)': [
+            '< 0.1%' if p < 0.1 else f'{p:.1f}%'
+            for p in view['risk_rank_pct']
+        ],
         'Tổng click': view['val__total_clicks'].round(0).values,
         'Số ngày hoạt động': view['val__active_days'].values,
         'Khoảng nghỉ dài nhất': view['val__max_inactive_gap'].values,
@@ -228,7 +231,6 @@ with tab1:
         hide_index=True,
         column_config={
             'Xác suất rủi ro': st.column_config.ProgressColumn(min_value=0.0, max_value=1.0, format='%.2f'),
-            'Top rủi ro (%)': st.column_config.NumberColumn(format='%.1f%%'),
         },
     )
     st.download_button(
@@ -244,8 +246,11 @@ with tab2:
         st.info('Không có sinh viên nào khớp bộ lọc hoặc mã SV đang tìm.')
     else:
         cand = view if search_id else view.head(1000)
+        def fmt_top(pct):
+            return '< 0.1%' if pct < 0.1 else f'{pct:.1f}%'
+
         labels = [
-            f"{r.id_student} | {r.code_module} | {EMOJI[r.light]} {r.light} ({r.prob_risk:.0%} — Top {r.risk_rank_pct:.1f}%)"
+            f"{r.id_student} | {r.code_module} | {EMOJI[r.light]} {r.light} ({r.prob_risk:.0%} — Top {fmt_top(r.risk_rank_pct)})"
             for r in cand.itertuples()
         ]
         choice = st.selectbox(
@@ -260,7 +265,7 @@ with tab2:
             st.subheader(f"{EMOJI[row['light']]} Mức {row['light']}")
             st.metric('Xác suất rủi ro (đã hiệu chỉnh)', f"{row['prob_risk']:.0%}")
             # Cải tiến 3: Thứ hạng rủi ro & 3 chỉ số hành vi cốt lõi
-            st.caption(f"Thứ hạng: **Top {row['risk_rank_pct']:.1f}%** rủi ro cao nhất tuần {week} (trong các module đã chọn).")
+            st.caption(f"Thứ hạng: **Top {fmt_top(row['risk_rank_pct'])}** rủi ro cao nhất tuần {week} (trong các module đã chọn).")
 
             m1, m2, m3 = st.columns(3)
             m1.metric('Tổng click', f"{row['val__total_clicks']:.0f}")
@@ -281,7 +286,9 @@ with tab2:
 
         def fmt(f):
             v = row['val__' + f]
-            return f'{v:.1f}' if isinstance(v, (int, float)) and pd.notna(v) else str(v)
+            if pd.isna(v) or str(v).strip().lower() == 'nan':
+                return 'Chưa có điểm' if f == 'avg_score' else 'Thiếu dữ liệu'
+            return f'{v:.1f}' if pd.api.types.is_number(v) and not isinstance(v, bool) else str(v)
 
         with right:
             fig, ax = plt.subplots(figsize=(7, 4.2))

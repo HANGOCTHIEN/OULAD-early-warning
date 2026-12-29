@@ -1,0 +1,6 @@
+Thuoc_tinh,Recall_Gap_A,Recall_Gap_E
+Khuyết tật (disability),0.056,0.028
+Giới tính (gender),0.057,0.07
+Mức thiếu thốn khu vực (imd_band),0.316,0.147
+Nhóm tuổi (age_band),0.108,0.084
+Trình độ học vấn (highest_education),0.169,0.041
